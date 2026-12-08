@@ -60,7 +60,7 @@ void _wake_up_simulator(void);
 volatile movement_state_t movement_state;
 void * watch_face_contexts[MOVEMENT_NUM_FACES];
 watch_date_time_t scheduled_tasks[MOVEMENT_NUM_FACES];
-const int32_t movement_le_inactivity_deadlines[8] = {INT_MAX, 600, 3600, 7200, 21600, 43200, 86400, 604800};
+const int32_t movement_le_inactivity_deadlines[8] = {5, 60, 600, 3600, 21600, 43200, 86400, 604800};
 const int16_t movement_timeout_inactivity_deadlines[4] = {60, 120, 300, 1800};
 
 const uint32_t _movement_mode_button_events_mask = 0b11111 << EVENT_MODE_BUTTON_DOWN;
@@ -257,15 +257,11 @@ static inline void _movement_reset_inactivity_countdown(void) {
 
     movement_volatile_state.enter_sleep_mode = false;
 
-    if (movement_state.settings.bit.le_interval == 0) {
-        watch_rtc_disable_comp_callback_no_schedule(SLEEP_TIMEOUT);
-    } else {
-        watch_rtc_register_comp_callback_no_schedule(
-            cb_sleep_timeout_interrupt,
-            counter + movement_le_inactivity_deadlines[movement_state.settings.bit.le_interval] * freq,
-            SLEEP_TIMEOUT
-        );
-    }
+    watch_rtc_register_comp_callback_no_schedule(
+        cb_sleep_timeout_interrupt,
+        counter + movement_le_inactivity_deadlines[movement_state.settings.bit.le_interval] * freq,
+        SLEEP_TIMEOUT
+    );
 
     movement_volatile_state.schedule_next_comp = true;
 }

@@ -169,6 +169,7 @@ void pulsometer_face_activate(void *context) {
 
     pulsometer_state_t *pulsometer = context;
 
+    if (watch_sleep_animation_is_running()) watch_stop_sleep_animation();
     pulsometer->measuring = false;
 
     pulsometer_display_title(pulsometer);
@@ -202,6 +203,9 @@ bool pulsometer_face_loop(movement_event_t event,void *context) {
             break;
         case EVENT_TIMEOUT:
             movement_move_to_face(0);
+            break;
+        case EVENT_LOW_ENERGY_UPDATE:
+            if (!watch_sleep_animation_is_running()) watch_start_sleep_animation(500);
             break;
         default:
             movement_default_loop_handler(event);

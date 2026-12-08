@@ -174,16 +174,16 @@ static void low_energy_setting_display(uint8_t subsecond) {
     if (subsecond % 2) {
         switch (movement_get_low_energy_timeout()) {
             case 0:
-                watch_display_text(WATCH_POSITION_BOTTOM, " Never");
+                watch_display_text(WATCH_POSITION_BOTTOM, " 5 sec");
                 break;
             case 1:
-                watch_display_text(WATCH_POSITION_BOTTOM, "10n&in");
+                watch_display_text(WATCH_POSITION_BOTTOM, " 1 min");
                 break;
             case 2:
-                watch_display_text(WATCH_POSITION_BOTTOM, "1 hour");
+                watch_display_text(WATCH_POSITION_BOTTOM, "10n&in");
                 break;
             case 3:
-                watch_display_text(WATCH_POSITION_BOTTOM, "2 hour");
+                watch_display_text(WATCH_POSITION_BOTTOM, "1 hour");
                 break;
             case 4:
                 watch_display_text(WATCH_POSITION_BOTTOM, "6 hour");
@@ -192,7 +192,7 @@ static void low_energy_setting_display(uint8_t subsecond) {
                 watch_display_text(WATCH_POSITION_BOTTOM, "12 hr");
                 break;
             case 6:
-                watch_display_text(WATCH_POSITION_BOTTOM, " 1 day");
+                watch_display_text(WATCH_POSITION_BOTTOM, "24 hr ");
                 break;
             case 7:
                 watch_display_text(WATCH_POSITION_BOTTOM, " 7 day");
@@ -404,6 +404,9 @@ bool settings_face_loop(movement_event_t event, void *context) {
             // fall through
         case EVENT_TICK:
         case EVENT_ACTIVATE:
+            if (event.event_type == EVENT_ACTIVATE && watch_sleep_animation_is_running()) {
+                watch_stop_sleep_animation();
+            }
             state->settings_screens[state->current_page].display(event.subsecond);
             break;
         case EVENT_MODE_BUTTON_UP:
@@ -416,6 +419,9 @@ bool settings_face_loop(movement_event_t event, void *context) {
         case EVENT_TIMEOUT:
             movement_move_to_face(0);
             break;
+        case EVENT_LOW_ENERGY_UPDATE:
+            if (!watch_sleep_animation_is_running()) watch_start_sleep_animation(500);
+            return true;
         default:
             return movement_default_loop_handler(event);
     }

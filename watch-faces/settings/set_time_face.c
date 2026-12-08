@@ -92,6 +92,7 @@ bool set_time_face_loop(movement_event_t event, void *context) {
 
     switch (event.event_type) {
         case EVENT_ACTIVATE:
+            if (watch_sleep_animation_is_running()) watch_stop_sleep_animation();
             break;
         case EVENT_TICK:
             if (_quick_ticks_running) {
@@ -119,6 +120,8 @@ bool set_time_face_loop(movement_event_t event, void *context) {
         case EVENT_TIMEOUT:
             _abort_quick_ticks();
             movement_move_to_face(0);
+            break;
+        case EVENT_LOW_ENERGY_UPDATE:
             break;
         default:
             return movement_default_loop_handler(event);
@@ -176,6 +179,10 @@ bool set_time_face_loop(movement_event_t event, void *context) {
                 watch_display_text(WATCH_POSITION_SECONDS, "  ");
                 break;
         }
+    }
+
+    if (event.event_type == EVENT_LOW_ENERGY_UPDATE && !watch_sleep_animation_is_running()) {
+        watch_start_sleep_animation(500);
     }
 
     return true;

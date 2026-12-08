@@ -189,10 +189,14 @@ bool tally_face_loop(movement_event_t event, void *context) {
             }
             break;
         case EVENT_ACTIVATE:
+            if (watch_sleep_animation_is_running()) watch_stop_sleep_animation();
             print_tally(state, movement_button_should_sound());
             break;
         case EVENT_TIMEOUT:
             // ignore timeout
+            break;
+        case EVENT_LOW_ENERGY_UPDATE:
+            if (!watch_sleep_animation_is_running()) watch_start_sleep_animation(500);
             break;
         default:
             movement_default_loop_handler(event);

@@ -85,6 +85,7 @@ bool alarm_face_loop(movement_event_t event, void *context) {
 
     switch (event.event_type) {
         case EVENT_ACTIVATE:
+            if (watch_sleep_animation_is_running()) watch_stop_sleep_animation();
             watch_display_text_with_fallback(WATCH_POSITION_TOP_LEFT, "ALM", "AL");
             if (state->alarm_is_on) watch_set_indicator(WATCH_INDICATOR_SIGNAL);
             watch_set_colon();
@@ -169,6 +170,7 @@ bool alarm_face_loop(movement_event_t event, void *context) {
             movement_move_to_face(0);
             break;
         case EVENT_LOW_ENERGY_UPDATE:
+            if (!watch_sleep_animation_is_running()) watch_start_sleep_animation(500);
             break;
         default:
             movement_default_loop_handler(event);

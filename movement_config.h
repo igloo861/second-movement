@@ -28,19 +28,21 @@
 #include "movement_faces.h"
 
 const watch_face_t watch_faces[] = {
+
     month_week_clock_face,
-    accelerometer_status_face,
-    clock_face,
-    world_clock_face,
-    sunrise_sunset_face,
-    moon_phase_face,
     fast_stopwatch_face,
-    countdown_face,
+    timer_face,
     alarm_face,
+    pulsometer_face,
+    tally_face,
     temperature_display_face,
-    voltage_face,
+    accelerometer_status_face,
     settings_face,
     set_time_face,
+    voltage_face,
+    finetune_face,
+    nanosec_face,
+    all_segments_face,
 };
 
 #define MOVEMENT_NUM_FACES (sizeof(watch_faces) / sizeof(watch_face_t))
@@ -51,7 +53,7 @@ const watch_face_t watch_faces[] = {
  * Some folks also like to use this to hide the preferences and time set faces from the normal rotation.
  * If you don't want any faces to be excluded, set this to 0 and a long Mode press will have no effect.
  */
-#define MOVEMENT_SECONDARY_FACE_INDEX (MOVEMENT_NUM_FACES - 5)
+#define MOVEMENT_SECONDARY_FACE_INDEX (MOVEMENT_NUM_FACES - 10)
 
 /* Custom hourly chime tune. Check movement_custom_signal_tunes.h for options. */
 #define SIGNAL_TUNE_DEFAULT
@@ -59,12 +61,12 @@ const watch_face_t watch_faces[] = {
 /* Determines the intensity of the led colors
  * Set a hex value 0-15 with 0x0 being off and 0xF being max intensity
  */
-#define MOVEMENT_DEFAULT_RED_COLOR 0x0
-#define MOVEMENT_DEFAULT_GREEN_COLOR 0xF
-#define MOVEMENT_DEFAULT_BLUE_COLOR 0x0
+#define MOVEMENT_DEFAULT_RED_COLOR 0xF
+#define MOVEMENT_DEFAULT_GREEN_COLOR 0x0
+#define MOVEMENT_DEFAULT_BLUE_COLOR 0xF
 
 /* Set to true for 24h mode or false for 12h mode */
-#define MOVEMENT_DEFAULT_24H_MODE false
+#define MOVEMENT_DEFAULT_24H_MODE true
 
 /* Enable or disable the sound on mode button press */
 #define MOVEMENT_DEFAULT_BUTTON_SOUND true
@@ -84,13 +86,13 @@ const watch_face_t watch_faces[] = {
 
 /* Set the timeout before switching to low energy mode
  * Valid values are:
- * 0: Never
- * 1: 10 minutes
- * 2: 1 hour
- * 3: 2 hours
+ * 0: 5 seconds
+ * 1: 1 minute
+ * 2: 10 minutes
+ * 3: 1 hour
  * 4: 6 hours
  * 5: 12 hours
- * 6: 1 day
+ * 6: 24 hours
  * 7: 7 days
  */
 #define MOVEMENT_DEFAULT_LOW_ENERGY_INTERVAL 2
@@ -108,12 +110,12 @@ const watch_face_t watch_faces[] = {
  * 2: 3 seconds
  * 3: 5 seconds
  */
-#define MOVEMENT_DEFAULT_LED_DURATION 1
+#define MOVEMENT_DEFAULT_LED_DURATION 2
 
 /* Optionally debounce button presses (disable by default).
  * A value of 4 is a good starting point if you have issues
  * with multiple button presses firing.
 */
-#define MOVEMENT_DEBOUNCE_TICKS 0
+#define MOVEMENT_DEBOUNCE_TICKS 10
 
 #endif // MOVEMENT_CONFIG_H_

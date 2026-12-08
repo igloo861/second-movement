@@ -54,10 +54,27 @@ uint8_t watch_utility_get_weeknumber(uint16_t year, uint8_t month, uint8_t day) 
     uint16_t days;
 
     if (use_iso_8601_weeknumber == 1) {
-        weekday = ((watch_utility_get_iso8601_weekday_number(year, month, day) + 5) % 7) + 1;
-    } else {
-        weekday = watch_utility_get_iso8601_weekday_number(year, month, day) % 7;
+        weekday = watch_utility_get_iso8601_weekday_number(year, month, day);
+        days = watch_utility_days_since_new_year(year, month, day);
+
+        int week = ((int) days - weekday + 10) / 7;
+        uint8_t jan1_weekday = watch_utility_get_iso8601_weekday_number(year, 1, 1);
+        bool leap_year = (year % 4 == 0) && ((year % 100 != 0) || (year % 400 == 0));
+        uint8_t weeks_in_year = (jan1_weekday == 4 || (jan1_weekday == 3 && leap_year)) ? 53 : 52;
+
+        if (week < 1) {
+            uint8_t previous_jan1_weekday = watch_utility_get_iso8601_weekday_number(year - 1, 1, 1);
+            uint16_t previous_year = year - 1;
+            bool previous_leap_year = (previous_year % 4 == 0)
+                && ((previous_year % 100 != 0) || (previous_year % 400 == 0));
+            return (previous_jan1_weekday == 4 || (previous_jan1_weekday == 3 && previous_leap_year)) ? 53 : 52;
+        }
+
+        if (week > weeks_in_year) return 1;
+        return (uint8_t) week;
     }
+
+    weekday = watch_utility_get_iso8601_weekday_number(year, month, day) % 7;
     days = watch_utility_days_since_new_year(year, month, day);
 
 	int val = (days + 7U - (weekday+6U)%7) / 7;

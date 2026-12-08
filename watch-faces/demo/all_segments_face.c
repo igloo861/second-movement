@@ -34,6 +34,7 @@ void all_segments_face_setup(uint8_t watch_face_index, void ** context_ptr) {
 
 void all_segments_face_activate(void *context) {
     (void) context;
+    if (watch_sleep_animation_is_running()) watch_stop_sleep_animation();
     watch_lcd_type_t lcd_type = watch_get_lcd_type();
     uint8_t num_com = 3;
     uint8_t num_seg = 27 - num_com;
@@ -52,7 +53,11 @@ void all_segments_face_activate(void *context) {
 bool all_segments_face_loop(movement_event_t event, void *context) {
     (void) context;
 
-    movement_default_loop_handler(event);
+    if (event.event_type == EVENT_LOW_ENERGY_UPDATE) {
+        if (!watch_sleep_animation_is_running()) watch_start_sleep_animation(500);
+    } else {
+        movement_default_loop_handler(event);
+    }
 
     return true;
 }

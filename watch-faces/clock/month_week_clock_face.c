@@ -45,7 +45,7 @@ static void month_week_clock_display(watch_date_time_t date_time, bool low_energ
     if (show_month_week) {
         char week_text[3];
         uint8_t week = watch_utility_get_weeknumber(
-            date_time.unit.year,
+            date_time.unit.year + WATCH_RTC_REFERENCE_YEAR,
             date_time.unit.month,
             date_time.unit.day
         );

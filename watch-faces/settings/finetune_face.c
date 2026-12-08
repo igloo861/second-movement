@@ -128,6 +128,7 @@ bool finetune_face_loop(movement_event_t event, void *context) {
 
     switch (event.event_type) {
         case EVENT_ACTIVATE:
+            if (watch_sleep_animation_is_running()) watch_stop_sleep_animation();
             // Show your initial UI here.
             finetune_update_display();
             break;
@@ -207,10 +208,7 @@ bool finetune_face_loop(movement_event_t event, void *context) {
             break;
 
         case EVENT_LOW_ENERGY_UPDATE:
-            // If you did not resign in EVENT_TIMEOUT, you can use this event to update the display once a minute.
-            // Avoid displaying fast-updating values like seconds, since the display won't update again for 60 seconds.
-            // You should also consider starting the tick animation, to show the wearer that this is sleep mode:
-            // watch_start_sleep_animation(500);
+            if (!watch_sleep_animation_is_running()) watch_start_sleep_animation(500);
             break;
 
         case EVENT_LIGHT_BUTTON_DOWN:
